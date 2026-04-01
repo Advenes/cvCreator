@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f5f5f5;
   --foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-roboto);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-roboto), 'Roboto', sans-serif;
+    
+}
+
+/* ── Animated dot grid background ──────────────────────────────────────────
+   Moves upward at ~20° (seamless: dx=96=4×24px, dy=264=11×24px → arctan≈20°)
+   Duration 16s = slow drift ("powoli")
+   ─────────────────────────────────────────────────────────────────────────── */
+.dots-bg {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  animation: dotsMove 16s linear infinite;
+}
+
+/* More visible dots – revealed near cursor via mask-image */
+.dots-highlight {
+  background-color: transparent;
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.2) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+  animation: dotsMove 16s linear infinite;
+}
+
+@keyframes dotsMove {
+  0%   { background-position: 0px 0px; }
+  100% { background-position: 96px -264px; }
 }
